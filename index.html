@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Адины ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #35204b, #100c1c 65%);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: #fff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  padding: 35px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.small {
+  color: #e6a8d7;
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 15vw, 95px);
+  font-weight: normal;
+  color: #ffd5ef;
+  text-shadow: 0 0 30px #e58bc9;
+  margin: 20px 0;
+}
+
+.subtitle {
+  color: #d7c8e5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+button {
+  margin-top: 35px;
+  padding: 15px 32px;
+  border: 1px solid #e8a4d5;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(120deg, #a34d94, #68428e);
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 25px #bd64ae55;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #d77ccf;
+}
+
+#letter {
+  display: none;
+  margin-top: 30px;
+  padding: 25px;
+  background: #ffffff10;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  animation: appear 1s ease;
+}
+
+#letter h2 {
+  font-family: 'Great Vibes', cursive;
+  color: #ffc9eb;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+#letter p {
+  font-size: 13px;
+  line-height: 2;
+  color: #eee1f5;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 10px;
+  color: #a995b8;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <div class="small">A special day for someone special</div>
+
+  <h1>Адина</h1>
+
+  <p class="subtitle">
+    Сегодня необычный день.<br>
+    Ведь сегодня появился повод<br>
+    сделать один прекрасный подарок ✨
+  </p>
+
+  <button onclick="openGift()" id="giftButton">
+    ✨ Открыть подарок
+  </button>
+
+  <div id="letter">
+    <h2>С днём рождения!</h2>
+
+    <p>
+      Адина, поздравляю тебя с днём рождения! ❤️
+      <br><br>
+      Желаю тебе море счастья, искренних улыбок,
+      исполнения самых заветных желаний
+      и побольше незабываемых моментов.
+      <br><br>
+      Пусть каждый новый день приносит
+      что-то прекрасное, а рядом всегда
+      будут люди, которые ценят тебя.
+      <br><br>
+      Оставайся такой же замечательной!
+      <br><br>
+      С праздником! 🌸
+    </p>
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE · JUST FOR YOU
+  </div>
+
+</div>
+
+<script>
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 65; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = '✦';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (Math.random() * 10 + 5) + 'px';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  stars.appendChild(star);
+}
+
+function openGift() {
+  document.getElementById('letter').style.display = 'block';
+  document.getElementById('giftButton').style.display = 'none';
+
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['❤️','💗','✨','🌸','💜'][
+        Math.floor(Math.random() * 5)
+      ];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, i * 100);
+  }
+}
+</script>
+
+</body>
+</html>
